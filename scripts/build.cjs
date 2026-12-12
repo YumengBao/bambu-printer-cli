@@ -34,7 +34,7 @@ function build() {
   for (const file of [...walk(path.join(root, "src")), ...walk(path.join(root, "bin"))]) {
     if (file.endsWith(".cjs")) execFileSync(process.execPath, ["--check", file]);
   }
-  if (pkg.version !== lock.version || JSON.stringify(pkg.dependencies) !== JSON.stringify(lock.packages[""].dependencies)) {
+  if (pkg.name !== lock.name || pkg.name !== lock.packages[""].name || pkg.version !== lock.version || JSON.stringify(pkg.dependencies) !== JSON.stringify(lock.packages[""].dependencies)) {
     throw new Error("package.json 与 package-lock.json 不一致；请更新依赖锁后重建");
   }
   // bundled 依赖的上游范围与根 override 不同，直接对照锁文件校验实际安装版本。

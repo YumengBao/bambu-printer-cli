@@ -23,9 +23,9 @@ Apple Silicon 选择 `darwin-arm64`，Intel 选择 `darwin-x64`。当前运行�
 
 ```bash
 # 在包含压缩包和校验文件的目录执行
-shasum -a 256 -c bambu-cli-2.2.0-beta.3-darwin-arm64.tar.gz.sha256
-tar -xzf bambu-cli-2.2.0-beta.3-darwin-arm64.tar.gz
-cd bambu-cli-2.2.0-beta.3-darwin-arm64
+shasum -a 256 -c bambu-cli-2.2.0-beta.4-darwin-arm64.tar.gz.sha256
+tar -xzf bambu-cli-2.2.0-beta.4-darwin-arm64.tar.gz
+cd bambu-cli-2.2.0-beta.4-darwin-arm64
 ./install.sh
 export PATH="$HOME/.local/bin:$PATH"
 bambu --version
@@ -46,20 +46,20 @@ bambu init
 需要预装 Node.js 22+ 和 npm 10+。在维护者已将包发布到目标 registry 后：
 
 ```bash
-npm install -g @agentkit/bambu-cli@latest  # 正式版
+npm install -g @yumeng1/bambu-printer-cli@latest  # 正式版
 # 或
-npm install -g @agentkit/bambu-cli@beta    # Beta
+npm install -g @yumeng1/bambu-printer-cli@beta    # Beta
 bambu init
 ```
 
-npm registry 发布暂未启用，包名和 scope 权限待确认；当前使用 GitHub Release 中的本地 npm 包或 Mac 独立包。上述命令仅在维护者完成 registry 配置并发布后可用。
+Beta 版使用 `@beta`；只有正式版发布后才提供 `@latest`。发布通道与 GitHub 自动发布配置见 [release.md](release.md)。
 
 ### 本地 npm .tgz 安装
 
 同样需要 Node.js 22+ 和 npm 10+。取得产物或按照 [build.md](build.md) 构建：
 
 ```bash
-npm install --global ./agentkit-bambu-cli-2.2.0-beta.3.tgz
+npm install --global ./yumeng1-bambu-printer-cli-2.2.0-beta.4.tgz
 bambu doctor --offline
 bambu init
 ```
@@ -161,6 +161,6 @@ bambu init --ip 192.168.1.42 --serial YOUR_SERIAL --model P2S \
 - `doctor` 连接超时：确认打印机在线、LAN 访问设置、IP、访问码、序列号，以及 Mac 到打印机的网络路径。
 - 状态为 `UNKNOWN`：连接没有收到有效设备状态，`doctor` 会报告失败，不将其标记为可用。
 - 固件拒绝控制或相机失败：查看包内 bambu-mcp 文档与设备实际反馈；不把命令发送成功当作实机完成。
-- npm 卸载：`npm uninstall -g @agentkit/bambu-cli`（自定义 prefix 时带同样的 `--prefix`）。独立包卸载：确认入口指向安装器管理的目录后，移除该 prefix 下的 `bin/bambu` 软链接与 `lib/bambu-cli` 产品目录；不要删除 `~/.config/bambu` 和审计目录，除非希望清除配置。
+- npm 卸载：`npm uninstall -g @yumeng1/bambu-printer-cli`（自定义 prefix 时带同样的 `--prefix`）。独立包卸载：确认入口指向安装器管理的目录后，移除该 prefix 下的 `bin/bambu` 软链接与 `lib/bambu-cli` 产品目录；不要删除 `~/.config/bambu` 和审计目录，除非希望清除配置。
 
 开发、测试和打包见 [build.md](build.md)，版本变化见 [CHANGELOG.md](CHANGELOG.md)，上游与依赖说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

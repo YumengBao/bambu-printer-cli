@@ -18,7 +18,7 @@ cd bambu-printer-cli
 
 `dist/` 包含：
 
-- `agentkit-bambu-cli-<version>.tgz`：含 MCP 和 SDK 的 npm 包。
+- `yumeng1-bambu-printer-cli-<version>.tgz`：含 MCP 和 SDK 的 npm 包。
 - `bambu-cli-<version>-darwin-arm64.tar.gz`：Apple Silicon 独立包。
 - `bambu-cli-<version>-darwin-x64.tar.gz`：Intel 独立包。
 - 每个包对应的 `.sha256` 校验文件。

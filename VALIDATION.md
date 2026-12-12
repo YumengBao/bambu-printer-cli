@@ -1,3 +1,22 @@
+# npm 自动发布准备验证：2.2.0-beta.4（2026-12-12）
+
+- 包名改为 `@yumeng1/bambu-printer-cli`，命令仍为 `bambu`；新增 GitHub OIDC 发布作业，使用双架构验收后的同一 `.tgz`，不重新打包。
+- 提交前在 macOS arm64、Node.js 22.24.0、npm 10.9.2 下执行 `./build.sh`，30 项测试、npm 空 HOME/空缓存离线安装、真实包内 MCP 握手、两个架构打包及 arm64 安装验收通过。
+- x64 完整安装验收在 Rosetta 下通过；升级回退、配置权限与保留、冲突保护均覆盖。该报告不替代原生 Intel 验收；默认发布校验器已验证会拒绝该报告。
+- actionlint、脚本语法、版本/锁文件包名校验和 git diff 检查通过。三种产物校验通过（仅本地诊断显式允许 Rosetta）。
+- npm 11.21.3 对同一 `.tgz` 的 `publish --dry-run --access public --tag beta` 通过，SHA512 完整性与源文件一致。演练未上传到 registry。
+- 提交时 npm 首次登录、包创建、Trusted Publisher 绑定及真实 OIDC 发布仍待完成。GitHub 原生 CI 状态以对应提交的 Actions 为准，不将本地测试等同于云端发布成功。未执行实机打印。
+
+| 本地候选产物 | SHA256 |
+| --- | --- |
+| `yumeng1-bambu-printer-cli-2.2.0-beta.4.tgz` | `b3284814108b566d4405c9332049310644fb5b10a35772eea00548da56773ab9` |
+| `bambu-cli-2.2.0-beta.4-darwin-arm64.tar.gz` | `44fb49ff94dbe25a8f5b244b0783dc69e977084a1e9297b8b49de8ae0997279f` |
+| `bambu-cli-2.2.0-beta.4-darwin-x64.tar.gz` | `93df715f7699da778810a4347a374b204334749855b36814dd32218bf4ab0330` |
+
+源码指纹：`9770b7a5fcfa70f315c85f83ee97e129a9a25300cf19aa382afb106c5915c161`。
+
+---
+
 # GitHub 发布修复验证：2.2.0-beta.3（2026-12-12）
 
 - beta.2 的 [CI](https://github.com/YumengBao/bambu-printer-cli/actions/runs/48981045010) 和 [Release 构建/原生安装阶段](https://github.com/YumengBao/bambu-printer-cli/actions/runs/48981380557) 全部通过；上传后的草稿查询失败，未公开 Release。失败日志显示 REST `/releases/tags/<tag>` 返回 404。

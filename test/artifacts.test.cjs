@@ -76,3 +76,19 @@ test("release rejects traversal in artifact names", () => fixture(({ read, write
   write("build-manifest.json", { ...read("build-manifest.json"), artifact: "../outside.tgz" });
   assert.throws(() => check(), /产物名称/);
 }));
+
+
+test("npm publishing requires the matching successful installation report", () => fixture(({ root, read, write, dist }) => {
+  const { readTestedNpm } = require("../scripts/release.cjs");
+  const release = JSON.parse(fs.readFileSync(path.join(root, "package.json")));
+  assert.ok(readTestedNpm(root, release, "fixture").integrity.startsWith("sha512-"));
+  assert.throws(() => readTestedNpm(root, { ...release, name: "@wrong/name" }, "fixture"), /包名/);
+  assert.throws(() => readTestedNpm(root, release, "stale"), /源码/);
+  const report = read("validation-npm.json");
+  for (const changed of [{ ok: false }, { sourceFingerprint: "stale" }, { artifactSha256: "wrong" }]) {
+    write("validation-npm.json", { ...report, ...changed });
+    assert.throws(() => readTestedNpm(root, release, "fixture"));
+  }
+  fs.unlinkSync(path.join(dist, "validation-npm.json"));
+  assert.throws(() => readTestedNpm(root, release, "fixture"), /ENOENT/);
+}));

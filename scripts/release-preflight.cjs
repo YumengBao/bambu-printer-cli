@@ -11,6 +11,7 @@ function releaseChannel(version) {
 }
 function checkMetadata(pkg, lock, tag) {
   const channel = releaseChannel(pkg.version);
+  if (pkg.name !== lock.name || pkg.name !== lock.packages?.[""]?.name) throw new Error("包名与锁文件不一致");
   if (pkg.private) throw new Error("private 包不能发布");
   if (lock.version !== pkg.version || lock.packages?.[""]?.version !== pkg.version) throw new Error("包版本与锁文件版本不一致");
   if (tag !== `v${pkg.version}`) throw new Error("Git Tag 与包版本不一致");

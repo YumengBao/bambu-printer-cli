@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0-beta.4
+
+- npm 包名改为 `@yumeng1/bambu-printer-cli`，命令仍为 `bambu`。
+- GitHub Actions 使用 OIDC 发布已验收的同一 npm 产物，正式版与 Beta 分别进入 latest 和 beta 通道。
+- 增加发布产物、锁文件包名和重试校验，不在发布阶段重新打包。
+
 ## 2.2.0-beta.3
 
 - 修复上传后无法通过 Tag REST 接口读取 Release 草稿的问题，改用支持草稿的查询，并补充错误分类回归测试。
