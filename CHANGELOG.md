@@ -1,0 +1,23 @@
+# Changelog
+
+## 2.2.0-beta.2
+
+- 增加 GitHub Actions 双架构原生安装验收，以及三种包、校验文件与验证报告的 Release 发布。
+- 同步 GitHub 仓库与下载说明，npm registry 发布保留为后续配置。
+
+## 2.2.0-beta.1
+
+- 增加自带固定 Node.js 运行时的 Apple Silicon / Intel Mac 独立包。
+- 增加无需 npm 的安装、版本切换、配置保留和冲突保护。
+- 保留 npm 和本地 .tgz 安装，增加正式版/Beta 发布前检查、演练和发布脚本。
+- 独立包使用包内 Node.js 启动 CLI 与 MCP；运行时校验值随源码锁定。
+
+## 2.1.0
+
+- 将本地 2.0.0 单文件 CLI 拆分成独立 npm 包，移除本机工作区固定路径。
+- 打包 bambu-mcp、MCP SDK 和传递依赖，支持单个 tgz 离线安装。
+- 新增 init 向导、访问码隐藏输入、私有权限配置、非交互配置和 doctor 检查。
+- 保留显式 BAMBU_ENV_FILE、BAMBU_MCP_SERVER、BAMBU_MCP_SDK 兼容入口。
+- 修复 JSON 状态查询失败时退出码仍为 0，以及灯光、速度命令忽略 dry-run 的问题。
+- 新增构建脚本、版本锁、源码测试和隔离安装验收。
+- 限定 status --tool 为只读查询，修复借查询入口绕过控制命令确认的问题。

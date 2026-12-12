@@ -1,0 +1,14 @@
+#!/bin/sh
+# Copyright 2026 ByteDance Ltd.
+# SPDX-License-Identifier: Apache-2.0
+set -eu
+# 从入口软链接定位私有运行时，不依赖调用者的 Node.js 或当前目录。
+entry=$0
+while [ -L "$entry" ]; do
+  parent=$(CDPATH= cd -P "$(/usr/bin/dirname "$entry")" && pwd)
+  link=$(/usr/bin/readlink "$entry")
+  case "$link" in /*) entry=$link ;; *) entry=$parent/$link ;; esac
+done
+root=$(CDPATH= cd -P "$(/usr/bin/dirname "$entry")/.." && pwd)
+unset NODE_OPTIONS NODE_PATH
+exec "$root/runtime/bin/node" "$root/app/bin/bambu.cjs" "$@"

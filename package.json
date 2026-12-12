@@ -1,0 +1,60 @@
+{
+  "name": "@agentkit/bambu-cli",
+  "version": "2.2.0-beta.2",
+  "description": "Portable Bambu printer CLI with bundled bambu-mcp and printer setup",
+  "license": "Apache-2.0",
+  "type": "commonjs",
+  "bin": {
+    "bambu": "bin/bambu.cjs"
+  },
+  "engines": {
+    "node": ">=22",
+    "npm": ">=10"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "build.md",
+    "release.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "check": "node --check bin/bambu.cjs && node --test test/*.test.cjs",
+    "build": "node scripts/build.cjs",
+    "test:package": "node scripts/smoke.cjs",
+    "build:standalone": "node scripts/standalone.cjs",
+    "test:standalone": "node scripts/smoke-standalone.cjs",
+    "release:check": "node scripts/release-preflight.cjs",
+    "release": "node scripts/release.cjs",
+    "release:github": "node scripts/github-release.cjs",
+    "release:verify": "node scripts/release-artifacts.cjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "bambu-mcp": "0.4.2"
+  },
+  "bundleDependencies": [
+    "@modelcontextprotocol/sdk",
+    "bambu-mcp"
+  ],
+  "overrides": {
+    "basic-ftp": "6.2.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YumengBao/bambu-printer-cli.git"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public",
+    "tag": "beta"
+  },
+  "homepage": "https://github.com/YumengBao/bambu-printer-cli#readme",
+  "bugs": {
+    "url": "https://github.com/YumengBao/bambu-printer-cli/issues"
+  }
+}
