@@ -1,3 +1,21 @@
+# GitHub 发布修复验证：2.2.0-beta.3（2026-12-12）
+
+- beta.2 的 [CI](https://github.com/YumengBao/bambu-printer-cli/actions/runs/48981045010) 和 [Release 构建/原生安装阶段](https://github.com/YumengBao/bambu-printer-cli/actions/runs/48981380557) 全部通过；上传后的草稿查询失败，未公开 Release。失败日志显示 REST `/releases/tags/<tag>` 返回 404。
+- 官方 gh 实现区分已发布 Tag 查询与草稿查询。beta.3 改用 `gh release view --json databaseId,isDraft,assets`，同时覆盖草稿重试、公开版本保护及鉴权/网络错误分类。
+- 提交修复前，Node.js 22.24.0 / macOS arm64 下执行 `./build.sh` 退出 0，27 项回归测试、npm 离线安装、两个包构建与 arm64 安装验收通过；x64 包在 Rosetta 下的完整安装验收通过。
+- actionlint、语法、diff 检查和三种产物指纹/哈希验证通过。未改 CLI 控制逻辑，未执行实机打印。
+- GitHub 公开发布仍必须通过两个原生架构的验收及附件 SHA256 校验；当前发布结果以对应 Tag 的 Actions 和 Release 附件为准。npm registry 按用户要求保持未启用。
+
+| 本地候选产物 | SHA256 |
+| --- | --- |
+| `agentkit-bambu-cli-2.2.0-beta.3.tgz` | `61ae7ebd0b5d20cbbbfd33ab171cf864162205106202a7870977b88c8f601b8d` |
+| `bambu-cli-2.2.0-beta.3-darwin-arm64.tar.gz` | `4adc76c4c6c4cbf014ef889fa9cf02448893ae030481a2db6a8c0055df8bd473` |
+| `bambu-cli-2.2.0-beta.3-darwin-x64.tar.gz` | `bb337dfe250a0ec3718cc18ff09f8b38021ceecaa21ba099bdabbbe897cbc3e5` |
+
+源码指纹：`4aeb17afb897c4e25dfb951f9f78e135a231f2da242c81bfd28fe87f96a02ea6`。本地打包时间戳与云端可能不同，下载时以 Release 的 SHA256SUMS 为准。
+
+---
+
 # GitHub 迁移与发布验证：2.2.0-beta.2（2026-12-12）
 
 ## 提交前本地验证

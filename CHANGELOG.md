@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.0-beta.3
+
+- 修复上传后无法通过 Tag REST 接口读取 Release 草稿的问题，改用支持草稿的查询，并补充错误分类回归测试。
+
 ## 2.2.0-beta.2
 
 - 增加 GitHub Actions 双架构原生安装验收，以及三种包、校验文件与验证报告的 Release 发布。

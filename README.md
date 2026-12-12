@@ -23,9 +23,9 @@ Apple Silicon 选择 `darwin-arm64`，Intel 选择 `darwin-x64`。当前运行�
 
 ```bash
 # 在包含压缩包和校验文件的目录执行
-shasum -a 256 -c bambu-cli-2.2.0-beta.2-darwin-arm64.tar.gz.sha256
-tar -xzf bambu-cli-2.2.0-beta.2-darwin-arm64.tar.gz
-cd bambu-cli-2.2.0-beta.2-darwin-arm64
+shasum -a 256 -c bambu-cli-2.2.0-beta.3-darwin-arm64.tar.gz.sha256
+tar -xzf bambu-cli-2.2.0-beta.3-darwin-arm64.tar.gz
+cd bambu-cli-2.2.0-beta.3-darwin-arm64
 ./install.sh
 export PATH="$HOME/.local/bin:$PATH"
 bambu --version
@@ -59,7 +59,7 @@ npm registry 发布暂未启用，包名和 scope 权限待确认；当前使用
 同样需要 Node.js 22+ 和 npm 10+。取得产物或按照 [build.md](build.md) 构建：
 
 ```bash
-npm install --global ./agentkit-bambu-cli-2.2.0-beta.2.tgz
+npm install --global ./agentkit-bambu-cli-2.2.0-beta.3.tgz
 bambu doctor --offline
 bambu init
 ```

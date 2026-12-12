@@ -22,13 +22,13 @@
 
 ## 发布步骤
 
-1. 修改版本，例如 `npm version 2.2.0-beta.2 --no-git-tag-version`，同步 CHANGELOG。
+1. 修改版本，例如 `npm version 2.2.0-beta.3 --no-git-tag-version`，同步 CHANGELOG。
 2. 执行 `./build.sh` 完成本地验收后提交，推送到 main 或测试分支；确认 GitHub CI 两个原生架构验收通过。
 3. 对通过检查的提交创建并推送版本 Tag：
 
 ```bash
-git tag -a v2.2.0-beta.2 -m 'Release 2.2.0-beta.2'
-git push origin v2.2.0-beta.2
+git tag -a v2.2.0-beta.3 -m 'Release 2.2.0-beta.3'
+git push origin v2.2.0-beta.3
 ```
 
 Tag 触发 `.github/workflows/release.yml`。流程先校验版本与提交，再调用 build.yml 构建 npm 包并离线安装验收，将同一 npm 包交给两个 Mac 原生运行器构建与验收独立包。三种包、源码指纹、依赖版本、运行时哈希和报告一致后创建 Release 草稿，上传附件，核对 GitHub 返回的附件 SHA256，再公开 Release。
@@ -40,8 +40,8 @@ Tag 触发 `.github/workflows/release.yml`。流程先校验版本与提交，�
 ## 本地演练与证据
 
 ```bash
-npm run release:check -- --tag v2.2.0-beta.2
-npm run release -- --tag v2.2.0-beta.2 --dry-run
+npm run release:check -- --tag v2.2.0-beta.3
+npm run release -- --tag v2.2.0-beta.3 --dry-run
 ```
 
 本地演练不创建 Tag、不上传附件、不发布 npm。完整演练在 macOS 上构建三个包并验收当前架构。其他目标需对应环境验收；本地 Rosetta 测试不能代替 GitHub Release 要求的原生 Intel 验收。
