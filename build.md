@@ -58,6 +58,27 @@ npm run test:standalone -- --target darwin-x64
 
 正式版和 Beta 的发布与权限配置见 [release.md](release.md)。不要提交 `dist/`、`node_modules/`、打印机配置或凭据；产物作为发版附件分发。
 
+## 下载入口验收
+
+根目录 `install.sh` 是联网下载入口，`packaging/install.sh` 是包内离线安装器，两者职责独立。修改下载入口时同步 README、AGENTS.md、docs/agent-install.md 与回归测试。入口和指引均纳入构建源码指纹。
+
+```bash
+# 参数、版本解析、架构选择及下载/校验失败分支（使用传输 fixture）
+node --test test/bootstrap.test.cjs
+
+# 当前源码构建后，使用本机架构真实独立包验收完整安装；仅替换下载传输
+npm run build
+npm run build:standalone
+npm run test:bootstrap
+
+# 真实 GitHub 下载已发布版本；不发布新版本、不改动当前用户安装
+npm run test:bootstrap -- --version 2.2.0-beta.3
+```
+
+两种集成验收都使用临时 HOME、只含系统工具的 PATH、带空格和引号的 prefix，验证无系统 Node/npm/Homebrew 时的安装、包内 Node 和 MCP、重复安装、配置保留和临时文件清理。真实下载模式会访问 GitHub，其余安装检查不访问打印机。报告写入 `dist/validation-bootstrap-*.json`。
+
+GitHub build.yml 在 Apple Silicon 与 Intel 原生运行器执行当前产物的入口验收，失败会阻止依赖该构建的 Release 发布。传输 fixture 不替代真实下载验证；终端下载测试也不替代浏览器下载后的 Gatekeeper 验收。
+
 ## GitHub 构建
 
 `.github/workflows/build.yml` 先在 Mac 上构建并验收 npm 包，再将同一个 `.tgz` 交给 Apple Silicon 和 Intel 原生运行器分别构建、验收。CI 和 Release 复用此流程，产物间的源码指纹、npm 包哈希和原生安装报告在发布前再次核对。`.github/` 工作流也参与源码指纹。GitHub Release 不会在发布阶段重新打包。

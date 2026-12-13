@@ -1,3 +1,15 @@
+# 一条命令安装入口验证（2026-12-13）
+
+- 本地 macOS arm64 执行 `npm run check`，39 项测试通过，包含版本解析、Intel/Rosetta 架构选择、无正式版、下载失败、校验失败、异常包路径和安装器失败分支。
+- 执行 `npm run build`、`npm run test:package`、`npm run build:standalone`、`npm run test:standalone`、`npm run test:bootstrap` 全部通过；两个架构构建成功，本地真实运行验收为 arm64。
+- 执行 `npm run test:bootstrap -- --version 2.2.0-beta.3`，真实访问 GitHub Release、下载并校验公开独立包。在临时 HOME 和仅含系统工具的 PATH 下，确认无系统 Node/npm/Homebrew，安装及重复安装成功；包内 Node.js 22.24.0 启动 MCP，发现 22 个工具。
+- 两种入口集成验收都验证了带空格与单引号的自定义 prefix、输出的 PATH 命令、用户配置保留、shell 配置不变、临时目录清理。未修改真实用户的 bambu 入口与打印机配置。
+- 源码指纹：`4784d9020bb9661f253bd9cfdf91ffe9a3dba36cd2515913513c547ccf38f1c4`。详细本地报告为 dist/validation-bootstrap-darwin-arm64.json 和 dist/validation-bootstrap-online-darwin-arm64.json（不入库）。
+- build.yml 已将当前产物的下载入口验收加入 arm64/x64 原生作业；云端结果以对应提交的 [GitHub Actions](https://github.com/YumengBao/bambu-printer-cli/actions) 为准。本地架构模拟单测不算 Intel 原生验收。
+- 此验证不包含另一台 M3 Pro 实机复测、浏览器下载后的 Gatekeeper 放行、Apple 公证或真实打印机控制。没有创建新 Tag 或发布新的 CLI 安装包；入口可复用已公开版本。
+
+---
+
 # npm 自动发布准备验证：2.2.0-beta.4（2026-12-12）
 
 - 包名改为 `@yumeng1/bambu-printer-cli`，命令仍为 `bambu`；新增 GitHub OIDC 发布作业，使用双架构验收后的同一 `.tgz`，不重新打包。

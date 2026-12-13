@@ -17,6 +17,37 @@
 
 从 [GitHub Releases](https://github.com/YumengBao/bambu-printer-cli/releases) 下载 npm `.tgz`、Apple Silicon 或 Intel 独立包及校验文件。三种包的功能与配置位置一致。正式版为 `X.Y.Z`，Beta 为 `X.Y.Z-beta.N`；示例版本请替换成实际发布版本。
 
+### 一条命令安装（推荐）
+
+在 Mac 终端执行，无需预装 Node.js、npm、Homebrew 或克隆仓库。安装器自动识别芯片，从 GitHub Release 下载自带运行时的独立包，校验 SHA256 后安装，并执行离线诊断。
+
+安装最新正式版：
+
+```bash
+/bin/bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/YumengBao/bambu-printer-cli/main/install.sh | /bin/sh -s -- "$@"' --
+```
+
+若尚无正式版，脚本明确报错，不会自动改装 Beta。愿意使用测试版时，可以指定已发布的 Beta，例如：
+
+```bash
+/bin/bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/YumengBao/bambu-printer-cli/main/install.sh | /bin/sh -s -- "$@"' -- --version 2.2.0-beta.3
+```
+
+其他版本替换 `--version` 的值；自定义目录追加 `--prefix "$HOME/tools/bambu"`。同样的命令可重复安装或切换版本，已有打印机配置保留；冲突入口不会覆盖。安装器代码默认取 main，需固定代码时可将 URL 中的 main 替换为已核验的提交 SHA。
+
+安装完成后，直接运行：
+
+```bash
+"$HOME/.local/bin/bambu" --version
+"$HOME/.local/bin/bambu" init
+```
+
+如需直接输入 `bambu`，在当前终端执行 `export PATH="$HOME/.local/bin:$PATH"`，并按需加入 `~/.zshrc`。安装器不会修改 shell 配置；自定义 prefix 使用安装器输出的路径。Studio 本地执行建议使用完整路径，不依赖 `.zshrc`。
+
+上述命令会执行本仓库提供的安装脚本，应先确认信任来源，也可先下载阅读再执行。SHA256 用于检查包与发布文件一致；本方案不等于 Apple 签名或公证，不保证企业设备策略等所有环境下都不拦截。脚本不会清除隔离标记或关闭系统安全检查；如仍提示无法验证 `node`，停止并按实际系统提示排查。
+
+交给 Codex 等 Agent 安装时，可直接说“帮我安装 [bambu-printer-cli](https://github.com/YumengBao/bambu-printer-cli)，使用 2.2.0-beta.3”。Agent 应先读 [Agent 安装指引](docs/agent-install.md)，完成安装后再收集打印机配置；不能把离线检查通过当作打印机已经连通。
+
 ### Mac 独立包：无需预装 Node.js 或 npm
 
 Apple Silicon 选择 `darwin-arm64`，Intel 选择 `darwin-x64`。当前运行时要求 macOS 11 或更新版本；原生 Intel Mac 验证状态见 [验证记录](https://github.com/YumengBao/bambu-printer-cli/blob/main/VALIDATION.md)。

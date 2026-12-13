@@ -16,9 +16,9 @@ function sha256File(file) {
   return createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 }
 function sourceFingerprint() {
-  const directories = ["src", "bin", "scripts", "packaging", "test", ".github"];
+  const directories = ["src", "bin", "scripts", "packaging", "test", ".github", "docs"];
   const files = directories.flatMap((dir) => walk(path.join(root, dir)));
-  for (const name of ["package.json", "package-lock.json", "runtime-lock.json", "build.sh", ".npmrc", "README.md", "build.md", "release.md", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md", "LICENSE"]) {
+  for (const name of ["package.json", "package-lock.json", "runtime-lock.json", "build.sh", "install.sh", "AGENTS.md", ".npmrc", "README.md", "build.md", "release.md", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md", "LICENSE"]) {
     const file = path.join(root, name);
     if (fs.existsSync(file)) files.push(file);
   }

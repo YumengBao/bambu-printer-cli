@@ -28,6 +28,7 @@
     "test:package": "node scripts/smoke.cjs",
     "build:standalone": "node scripts/standalone.cjs",
     "test:standalone": "node scripts/smoke-standalone.cjs",
+    "test:bootstrap": "node scripts/smoke-bootstrap.cjs",
     "release:check": "node scripts/release-preflight.cjs",
     "release": "node scripts/release.cjs",
     "release:github": "node scripts/github-release.cjs",

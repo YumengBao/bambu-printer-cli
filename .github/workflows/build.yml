@@ -70,6 +70,7 @@ jobs:
         run: node -e 'require("node:assert/strict").equal(process.platform+"-"+process.arch, process.env.TARGET)'
       - run: npm run build:standalone -- --target ${{ matrix.target }}
       - run: npm run test:standalone -- --target ${{ matrix.target }}
+      - run: npm run test:bootstrap
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-${{ matrix.target }}
@@ -80,3 +81,4 @@ jobs:
             dist/*-${{ matrix.target }}.tar.gz.sha256
             dist/standalone-${{ matrix.target }}.json
             dist/validation-${{ matrix.target }}.json
+            dist/validation-bootstrap-${{ matrix.target }}.json

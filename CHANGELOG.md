@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- 增加无需 Node.js/npm/Homebrew 的 Mac 下载安装入口，支持最新正式版、指定 Beta、架构识别、校验与自定义安装目录。
+- 增加 Agent 安装指引，明确 Studio local_bash 的 PATH、非交互初始化和安装验收边界。
+- 增加下载失败、校验失败及版本选择回归测试，并在双架构 CI 中验收真实独立包的安装入口。
+
 ## 2.2.0-beta.4
 
 - npm 包名改为 `@yumeng1/bambu-printer-cli`，命令仍为 `bambu`。
